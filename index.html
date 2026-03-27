@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kỹ năng sống AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    body{font-family:Poppins;margin:0;background:#f4f9ff}
+    header{background:linear-gradient(135deg,#2b7cff,#00b894);color:#fff;text-align:center;padding:30px}
+    .container{max-width:900px;margin:auto;padding:20px}
+    .chatbox{height:350px;overflow-y:auto;background:#fff;padding:15px;border-radius:15px;box-shadow:0 5px 15px rgba(0,0,0,0.1)}
+    .msg{margin:10px 0;line-height:1.5}
+    .user{text-align:right;color:#2b7cff}
+    .bot{text-align:left;color:#00b894}
+    .input-area{display:flex;margin-top:10px}
+    .input-area input{flex:1;padding:12px;border-radius:10px;border:1px solid #ccc}
+    .input-area button{margin-left:5px;padding:12px 18px;border:none;border-radius:10px;background:#2b7cff;color:#fff;cursor:pointer}
+    .suggestions{margin-top:10px}
+    .suggestions button{margin:5px;padding:8px 12px;border:none;border-radius:15px;background:#eef4ff;cursor:pointer}
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🤖 Trợ lý Kỹ năng Nhí AI</h1>
+  <p>Hỏi – Hiểu – Hướng dẫn như ChatGPT</p>
+</header>
+
+<div class="container">
+
+  <div class="chatbox" id="chatbox"></div>
+
+  <div class="suggestions">
+    <button onclick="quickAsk('Người lạ cho kẹo thì sao?')">Người lạ cho kẹo</button>
+    <button onclick="quickAsk('Nếu bị lạc thì làm gì?')">Bị lạc</button>
+    <button onclick="quickAsk('Có cháy thì làm gì?')">Cháy</button>
+  </div>
+
+  <div class="input-area">
+    <input type="text" id="userInput" placeholder="Nhập câu hỏi...">
+    <button onclick="sendMessage()">Gửi</button>
+  </div>
+
+</div>
+
+<script>
+function generateReply(text){
+  text = text.toLowerCase();
+
+  if(text.includes('kẹo') || text.includes('người lạ')){
+    return "🙂 Khi có người lạ cho quà, em nên:\n- 🚫 Không nhận\n- 🏃 Tránh xa\n- 📣 Báo người lớn\n👉 Điều này giúp em an toàn.";
+  }
+
+  if(text.includes('lạc')){
+    return "🙂 Nếu bị lạc, em hãy:\n- 📍 Đứng yên\n- 👮 Nhờ người lớn đáng tin\n- 📞 Gọi bố mẹ\n👉 Không đi lung tung nhé!";
+  }
+
+  if(text.includes('cháy')){
+    return "🔥 Khi có cháy:\n- 😌 Bình tĩnh\n- 🚪 Tìm lối thoát\n- 📢 Kêu cứu\n👉 Che mũi bằng khăn nếu có khói";
+  }
+
+  return "🙂 Câu hỏi rất hay!\n👉 Em hãy luôn giữ an toàn\n👉 Và hỏi người lớn khi cần nhé!";
+}
+
+function addMessage(text, sender){
+  const chatbox = document.getElementById('chatbox');
+  chatbox.innerHTML += `<div class='msg ${sender}'>${text.replace(/\n/g,'<br>')}</div>`;
+  chatbox.scrollTop = chatbox.scrollHeight;
+}
+
+function sendMessage(){
+  const input = document.getElementById('userInput');
+  const text = input.value.trim();
+  if(!text) return;
+
+  addMessage('👦 ' + text, 'user');
+
+  setTimeout(()=>{
+    const reply = generateReply(text);
+    addMessage('🤖 ' + reply, 'bot');
+  },600);
+
+  input.value='';
+}
+
+function quickAsk(text){
+  document.getElementById('userInput').value = text;
+  sendMessage();
+}
+</script>
+
+</body>
+</html>
